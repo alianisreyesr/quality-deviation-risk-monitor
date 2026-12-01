@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { DEMO_DEVIATIONS, DEMO_SUMMARY } from './demoData';
 import './styles.css';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api';
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 const RISK_LEVELS = ['All', 'High', 'Medium', 'Low'];
 
 function RiskBadge({ level }) {
@@ -71,6 +73,11 @@ function App() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (DEMO_MODE) {
+      setRecords(DEMO_DEVIATIONS);
+      setSummary(DEMO_SUMMARY);
+      return;
+    }
     Promise.all([fetch(`${API_BASE_URL}/deviations`), fetch(`${API_BASE_URL}/summary`)])
       .then(async ([deviationsResponse, summaryResponse]) => {
         if (!deviationsResponse.ok || !summaryResponse.ok) throw new Error('API unavailable');

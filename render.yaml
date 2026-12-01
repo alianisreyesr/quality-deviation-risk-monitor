@@ -2,16 +2,16 @@
 # Docs: https://render.com/docs/render-yaml-reference
 #
 # Deploy steps:
-#   1. Push this file to main (already done)
-#   2. Go to https://dashboard.render.com → New → Blueprint
+#   1. Push this file to main
+#   2. Go to https://dashboard.render.com -> New -> Blueprint
 #   3. Connect your GitHub repo — Render will detect this file automatically
-#   4. Set the CORS_ORIGINS env var to your Vercel frontend URL after deploy
+#   4. Set CORS_ORIGINS to your Vercel frontend URL after deploy
 
 services:
   - type: web
     name: quality-deviation-risk-monitor-api
     runtime: python
-    region: oregon          # free tier available; change to ohio/frankfurt as needed
+    region: oregon
     plan: free
     branch: main
 
@@ -29,14 +29,7 @@ services:
         value: production
       - key: JWT_SECRET_KEY
         generateValue: true
-      # Set this after your Vercel deploy — paste your Vercel URL here
-      # Example: https://quality-deviation-risk-monitor.vercel.app
+      # Note: Render free tier uses an ephemeral filesystem; the SQLite database
+      # automatically reseeds synthetic records from data/*.csv on startup.
       - key: CORS_ORIGINS
         value: "https://your-vercel-app.vercel.app"
-
-    # Persist the SQLite database across deploys
-    # Render free tier: disk is ephemeral — this keeps data between restarts
-    disk:
-      name: sqlite-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1
