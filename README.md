@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/alianisreyesr/quality-deviation-risk-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/alianisreyesr/quality-deviation-risk-monitor/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/alianisreyesr/quality-deviation-risk-monitor/actions/workflows/codeql.yml/badge.svg)](https://github.com/alianisreyesr/quality-deviation-risk-monitor/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/badge/Release-v1.5.0-2E7D32?style=flat)](https://github.com/alianisreyesr/quality-deviation-risk-monitor/releases/tag/v1.5.0)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel_%2B_Render-000000?style=flat&logo=vercel&logoColor=white)](https://quality-deviation-risk-monitor.vercel.app/)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-Vite-20232A?style=flat&logo=react&logoColor=61DAFB)
@@ -16,7 +18,7 @@
 
 *Explainable deviation risk scoring, CAPA workflow and audit trail for pharmaceutical quality data — full-stack prototype (synthetic data)*
 
-[Screenshots](#portfolio-preview) · [Quick Start](#quick-start) · [Case study](docs/CASE_STUDY.md) · [Architecture](docs/architecture.md) · [Data Model](docs/data-dictionary.md) · [Risk Rules](docs/risk-rules.md) · [Metrics & Dashboard](docs/dashboard.md) · [Demo Walkthrough](docs/demo-walkthrough.md) · [Security](SECURITY.md)
+[**Live Demo (Vercel + Render)**](https://quality-deviation-risk-monitor.vercel.app/) · [Static Demo](https://alianisreyesr.github.io/quality-deviation-risk-monitor/) · [Screenshots](#portfolio-preview) · [Quick Start](#quick-start) · [Case study](docs/CASE_STUDY.md) · [Architecture](docs/architecture.md) · [Risk Rules](docs/risk-rules.md) · [Security](SECURITY.md)
 
 </div>
 
