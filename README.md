@@ -30,13 +30,24 @@
 
 ## Portfolio preview
 
-| Reviewer queue | Explainable review panel |
-|---|---|
-| ![Synthetic deviation reviewer queue with risk summary](docs/assets/dashboard.png) | ![Explainable risk panel showing contributing rules and human-review boundary](docs/assets/review-panel.png) |
-
-| High-risk CAPA (explainable, with aging) | Quality metrics |
-|---|---|
-| ![High-risk CAPA records with risk_reasons and aging_days](docs/assets/capas-high-risk.png) | ![Aggregated aging, recurrence, severity, closure, and root-cause metrics](docs/assets/metrics.png) |
+<table width="100%">
+  <tr>
+    <td width="50%" align="center"><b>Reviewer queue</b></td>
+    <td width="50%" align="center"><b>Explainable review panel</b></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/dashboard.png" alt="Synthetic deviation reviewer queue with risk summary" /></td>
+    <td width="50%"><img src="docs/assets/review-panel.png" alt="Explainable risk panel showing contributing rules and human-review boundary" /></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>High-risk CAPA (explainable, with aging)</b></td>
+    <td width="50%" align="center"><b>Quality metrics</b></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/capas-high-risk.png" alt="High-risk CAPA records with risk_reasons and aging_days" /></td>
+    <td width="50%"><img src="docs/assets/metrics.png" alt="Aggregated aging, recurrence, severity, closure, and root-cause metrics" /></td>
+  </tr>
+</table>
 
 See the [case study](docs/CASE_STUDY.md) for the business problem, users, decisions, evidence, and production boundary.
 
