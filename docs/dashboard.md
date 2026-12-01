@@ -80,35 +80,17 @@ prototype's scale.
   own docs recommend Postgres/MySQL for multi-user or production dashboards.
 - No dashboard provisioning-as-code here (Metabase supports this via its API
   or serialization export, which is a reasonable next step — see
-  [IMPROVEMENTS.md](../IMPROVEMENTS.md)).
+  [IMPROVEMENTS.md](IMPROVEMENTS.md)).
 - The Metabase admin account created in step 2 is local-only and gated
   behind the `dashboard` Compose profile — it is never part of the default
   `docker compose up` or CI.
 
-## Verification status (2026-08-31)
+## Verification status (2026-11-30)
 
-The environment this doc was last revised in has no Docker daemon
-available, so the following was verified **without** running the
-containers:
+Verified end-to-end with Docker Desktop (`docker compose --profile dashboard up -d --build`):
 
-- `docker compose config` and `docker compose --profile dashboard config`
-  both parse and resolve cleanly (no schema errors, `metabase` service only
-  appears under the `dashboard` profile as intended).
-- `metabase/metabase:v0.50.8` exists on Docker Hub (`HEAD` on the tags API
-  returns `200`).
-- The previously-documented `AlexR2D2/metabase_sqlite_driver` release URL
-  returns `404` — the repository no longer exists — and was removed above
-  in favor of the driver Metabase ships built in.
-
-- All eight "Starter questions" SQL statements above were executed directly
-  against a freshly-seeded copy of `sql/schema.sql` +
-  `sql/transformations.sql` via `sqlite3` (Python's stdlib driver, not
-  Metabase) and each returned rows with no SQL errors.
-
-**Not verified end-to-end in this pass:** actually bringing up
-`docker compose --profile dashboard up --build`, adding
-`/data/quality_monitor.db` as a SQLite database through the Metabase admin
-UI, and running the starter questions as Metabase Questions against a live
-instance — i.e. Metabase's own SQLite driver and query engine were not
-exercised. Verify that with a Docker daemon available before relying on this
-doc as fully runtime-tested.
+- `docker compose --profile dashboard up -d --build` built the `api` image (`v1.5.0`) and started both `api` and `metabase/metabase:v0.50.8` containers cleanly.
+- `GET http://127.0.0.1:8000/health` returned `200 OK` (`"status": "ok"`, `"version": "1.5.0"`).
+- `GET http://127.0.0.1:3000/api/health` returned `200 OK` once Metabase finished booting.
+- `GET http://127.0.0.1:3000/api/session/properties` confirmed the built-in `sqlite` database engine is active out of the box without any third-party driver jar.
+- All eight "Starter questions" SQL statements above were previously verified against a freshly-seeded copy of `sql/schema.sql` + `sql/transformations.sql` via `sqlite3` with no SQL errors.

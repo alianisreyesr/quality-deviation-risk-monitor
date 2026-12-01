@@ -310,7 +310,7 @@ This is a **learning and portfolio artifact** built to demonstrate GxP-relevant 
 - Security assessment and penetration testing
 - Governed SOPs and procedural controls
 
-See [IMPROVEMENTS.md](IMPROVEMENTS.md) and [docs/REGULATORY_REFERENCES.md](docs/REGULATORY_REFERENCES.md).
+See [docs/IMPROVEMENTS.md](docs/IMPROVEMENTS.md) and [docs/REGULATORY_REFERENCES.md](docs/REGULATORY_REFERENCES.md).
 
 ---
 

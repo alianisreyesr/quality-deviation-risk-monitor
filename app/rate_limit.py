@@ -17,7 +17,7 @@ limiter = Limiter(
     enabled=os.getenv("RATE_LIMIT_ENABLED", "true").strip().lower() != "false",
 )
 
-# Documented limits (see IMPROVEMENTS.md and README).
+# Documented limits (see docs/IMPROVEMENTS.md and README).
 READ_LIMIT = "100/minute"      # /deviations, /deviations/{id}, /summary, /capas*
 DIAGNOSTIC_LIMIT = "30/minute"  # /data-quality, /metrics
 WRITE_LIMIT = "30/minute"      # review actions

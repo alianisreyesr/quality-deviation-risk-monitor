@@ -43,15 +43,14 @@ jobs:
           name: ${{ github.event.inputs.tag || github.ref_name }} - Quality Deviation Risk Monitor
           body: |
             ## Overview
-            Official **v1.0.0 release** of the **Quality Deviation Risk Monitor** portfolio prototype.
+            Release **${{ github.event.inputs.tag || github.ref_name }}** of the **Quality Deviation Risk Monitor** portfolio prototype.
 
             ### What's Included
-            - **Full-Stack Deviation Engine:** FastAPI backend + React reviewer dashboard with SQLite storage.
-            - **ALCOA+ Audit Trail:** Immutable append-only audit log for reviewer actions (`acknowledge`, `investigate`, `close`) with UTC timestamps.
-            - **Deterministic Risk Scoring:** Explainable rule-based scoring engine with versioned rule configurations.
-            - **Automated Testing Suite:** 57 automated unit, integration, and benchmark tests passing in CI.
-            - **Regulatory Framework:** Comprehensive documentation aligned with FDA, MHRA, PIC/S, and EU Annex 11 guidance.
-            - **Containerization:** Production-ready `Dockerfile` and `docker-compose.yml` for reproducible local and cloud deployment.
+            - **Full-Stack Deviation & CAPA Engine:** FastAPI backend + React reviewer dashboard with SQLite storage, JWT RBAC, and rate limiting.
+            - **ALCOA+ Audit Trail:** Immutable append-only audit log for reviewer actions (`acknowledge`, `investigate`, `close`) with UTC server-generated timestamps.
+            - **Deterministic Risk Scoring:** Explainable rule-based scoring engine with versioned rule configurations and data-quality gates.
+            - **Automated Testing & Security Gates:** Pytest (85%+ coverage gate), Ruff, mypy, Bandit, pip-audit, npm audit, and CodeQL.
+            - **Containerization:** `Dockerfile` and `docker-compose.yml` (including optional Metabase BI profile).
 
             *All demonstration data is 100% synthetic.*
           draft: false
