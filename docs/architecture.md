@@ -41,4 +41,4 @@ CAPA records are modeled independently from deviations (`capas` table, optionall
 
 ## Non-production boundary
 
-This is a portfolio demonstration, not validated software. It has no identity management, formal role-based access control, or production validation package (IQ/OQ/PQ). The audit trail, risk scoring, and data-quality checks demonstrate the *pattern* a validated system would need — they are not a substitute for one. See [IMPROVEMENTS.md](../IMPROVEMENTS.md) and [docs/REGULATORY_REFERENCES.md](REGULATORY_REFERENCES.md).
+This is a portfolio demonstration, not validated software. It has no identity management, formal role-based access control, or production validation package (IQ/OQ/PQ). The audit trail, risk scoring, and data-quality checks demonstrate the *pattern* a validated system would need — they are not a substitute for one. See [IMPROVEMENTS.md](IMPROVEMENTS.md) and [docs/REGULATORY_REFERENCES.md](REGULATORY_REFERENCES.md).
