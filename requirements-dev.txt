@@ -6,12 +6,12 @@
 pytest==9.2.0
 pytest-asyncio==1.5.0
 pytest-cov==7.1.0
-coverage[toml]==7.17.5
-httpx==0.28.1          # test client for FastAPI
+coverage[toml]==7.18.0
+httpx==0.29.0          # test client for FastAPI
 
 # Linting and type checking
-ruff==0.17.6
-mypy==2.4.1
+ruff==0.17.8
+mypy==2.5.0
 
 # Security scanning
 pip-audit==2.10.1
